@@ -1,0 +1,17 @@
+ECO MISSION - UPGRADE SISTEM SKOR, NYAWA, DAN RANDOMISASI
+
+Perubahan:
+1. Jawaban benar menambah 10 poin.
+2. Jawaban salah mengurangi 5 poin dan 1 nyawa.
+3. Pemain memulai permainan dengan 3 nyawa.
+4. Game Over terjadi saat nyawa mencapai 0.
+5. Mission Complete terjadi setelah semua 11 objek sampah berhasil dipilah.
+6. Save Progress kini menyimpan jumlah nyawa dan tetap mendukung save versi lama.
+7. Tampilan skor gameplay menunjukkan skor dan sisa nyawa.
+8. How to Play dan Result diperbarui mengikuti aturan baru.
+9. Posisi sampah tetap diacak; variasi jitter posisi diperbesar agar susunannya tidak terlalu kaku.
+
+Catatan:
+- Gameplay saat ini memiliki 11 node sampah aktif. TrashData memiliki 17 data aset, tetapi enam aset tambahan belum dibuat sebagai node draggable di gameplay.
+- ZIP ini merupakan salinan hasil modifikasi; project asli tidak diubah.
+- Jalankan project di Godot 4.x untuk melakukan pengujian runtime. Godot tidak tersedia di lingkungan pemeriksaan ini, jadi perubahan belum dapat diklaim lolos pengujian runtime.
