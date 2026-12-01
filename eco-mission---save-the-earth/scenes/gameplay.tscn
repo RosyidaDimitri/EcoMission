@@ -674,3 +674,5 @@ script = ExtResource("15_s5y6v")
 [node name="FeedbackVisual" parent="." unique_id=1203571666 instance=ExtResource("23_rqnht")]
 layout_mode = 1
 anchors_preset = 15
+grow_horizontal = 2
+grow_vertical = 2
