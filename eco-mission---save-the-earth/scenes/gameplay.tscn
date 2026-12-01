@@ -1,20 +1,29 @@
 [gd_scene format=3 uid="uid://bsxsikw52i3y5"]
 
 [ext_resource type="Texture2D" uid="uid://crk1frwbsr1wo" path="res://assets/background/backgroundreal.png" id="1_din8e"]
+[ext_resource type="Script" uid="uid://dfbfjdc5bqnkl" path="res://scripts/gameplay_drag.gd" id="1_ucu43"]
 [ext_resource type="FontFile" uid="uid://ddnmvtl8nxdsk" path="res://assets/font/fredoka/Fredoka-Bold.ttf" id="2_00tan"]
 [ext_resource type="Texture2D" uid="uid://4i8xvksurk7n" path="res://assets/bins/organik.png" id="2_din8e"]
 [ext_resource type="FontFile" uid="uid://dk88mat5rflx6" path="res://assets/font/nunito/Nunito-Black.ttf" id="3_l1v76"]
+[ext_resource type="Texture2D" uid="uid://cpeqw6jvjthjh" path="res://assets/ui/labels/label_organik.png" id="3_ucu43"]
 [ext_resource type="Texture2D" uid="uid://c7u2uixfila08" path="res://assets/bins/anorganik.png" id="5_4bh5q"]
 [ext_resource type="Texture2D" uid="uid://bpq5fr7dpk484" path="res://assets/bins/B3.png" id="6_e124b"]
 [ext_resource type="Texture2D" uid="uid://85o14xrtm1sh" path="res://assets/trash/sayur.svg" id="7_bhmdk"]
+[ext_resource type="Texture2D" uid="uid://ce5pmrckhc4o6" path="res://assets/ui/labels/label_anorganik.png" id="7_cuhxg"]
 [ext_resource type="Texture2D" uid="uid://cgybcox1b2wqo" path="res://assets/trash/buah.svg" id="8_s5y6v"]
 [ext_resource type="Texture2D" uid="uid://6yk31snwgo74" path="res://assets/trash/obat.svg" id="9_407ns"]
+[ext_resource type="Texture2D" uid="uid://c7k38f2drjr3f" path="res://assets/ui/labels/label_b3.png" id="9_vrqbj"]
 [ext_resource type="Texture2D" uid="uid://dtrvls1mhhwqe" path="res://assets/trash/jarum suntik.svg" id="10_w3w6i"]
 [ext_resource type="Texture2D" uid="uid://h411nl1uymal" path="res://assets/trash/daun.svg" id="11_pv71h"]
 [ext_resource type="Texture2D" uid="uid://bds44nqeqqw17" path="res://assets/trash/oli.svg" id="12_m6b5a"]
 [ext_resource type="Texture2D" uid="uid://qh5c0vnh7dbm" path="res://assets/trash/plastik botol.svg" id="13_mesn4"]
 [ext_resource type="Texture2D" uid="uid://pe0y8vwcytbq" path="res://assets/trash/plastik cup.svg" id="14_525vb"]
 [ext_resource type="Script" uid="uid://byyc1cbpg8nas" path="res://scenes/animasi_sampah_buah.gd" id="15_s5y6v"]
+[ext_resource type="Texture2D" uid="uid://df15tw6y7mwiv" path="res://assets/trash/kulit pisang.svg" id="18_gm2mb"]
+[ext_resource type="Script" uid="uid://gqum34f8rij6" path="res://scripts/melayang.gd" id="19_jhs7r"]
+[ext_resource type="Texture2D" uid="uid://b8esbu7otk8p" path="res://assets/trash/kaleng.svg" id="20_28f34"]
+[ext_resource type="Texture2D" uid="uid://clep1wfx08dld" path="res://assets/trash/baterai.svg" id="21_3v6uj"]
+[ext_resource type="PackedScene" uid="uid://b4fbk7vsl2xq1" path="res://scenes/feedback_visual.tscn" id="23_rqnht"]
 
 [sub_resource type="Animation" id="Animation_bhmdk"]
 length = 0.001
@@ -426,6 +435,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_ucu43")
 
 [node name="Background" type="TextureRect" parent="." unique_id=161352303]
 layout_mode = 0
@@ -442,6 +452,17 @@ offset_top = 340.0
 offset_right = 300.0
 offset_bottom = 580.0
 texture = ExtResource("2_din8e")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LabelOrganik" type="TextureRect" parent="." unique_id=341941642]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 572.0
+offset_right = 290.0
+offset_bottom = 622.0
+mouse_filter = 2
+texture = ExtResource("3_ucu43")
 expand_mode = 1
 stretch_mode = 5
 
@@ -489,6 +510,21 @@ texture = ExtResource("5_4bh5q")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="LabelAnorganik" type="TextureRect" parent="." unique_id=799274333]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -91.0
+offset_top = 248.0
+offset_right = 89.0
+offset_bottom = 298.0
+mouse_filter = 2
+texture = ExtResource("7_cuhxg")
+expand_mode = 1
+stretch_mode = 5
+
 [node name="SpriteSampahB3" type="TextureRect" parent="." unique_id=468183109]
 layout_mode = 1
 anchors_preset = 6
@@ -503,6 +539,21 @@ offset_bottom = 256.0
 grow_horizontal = 0
 grow_vertical = 2
 texture = ExtResource("6_e124b")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LabelB3" type="TextureRect" parent="." unique_id=634379395]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -292.0
+offset_top = 248.0
+offset_right = -112.0
+offset_bottom = 298.0
+mouse_filter = 2
+texture = ExtResource("9_vrqbj")
 expand_mode = 1
 stretch_mode = 5
 
@@ -580,6 +631,46 @@ offset_bottom = 366.0
 texture = ExtResource("14_525vb")
 expand_mode = 1
 
+[node name="SampahKulitPisang" type="TextureRect" parent="." unique_id=1116064774]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 200.0
+offset_right = 140.0
+offset_bottom = 300.0
+mouse_filter = 2
+texture = ExtResource("18_gm2mb")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("19_jhs7r")
+
+[node name="SampahKaleng" type="TextureRect" parent="." unique_id=299734030]
+layout_mode = 0
+offset_left = 533.0
+offset_top = 185.0
+offset_right = 633.0
+offset_bottom = 285.0
+mouse_filter = 2
+texture = ExtResource("20_28f34")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("19_jhs7r")
+
+[node name="SampahBaterai" type="TextureRect" parent="." unique_id=117490610]
+layout_mode = 0
+offset_left = 1010.0
+offset_top = 190.0
+offset_right = 1110.0
+offset_bottom = 290.0
+mouse_filter = 2
+texture = ExtResource("21_3v6uj")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("19_jhs7r")
+
 [node name="AnimasiSampahBuah" type="AnimationPlayer" parent="." unique_id=521336215]
 libraries/ = SubResource("AnimationLibrary_407ns")
 script = ExtResource("15_s5y6v")
+
+[node name="FeedbackVisual" parent="." unique_id=1203571666 instance=ExtResource("23_rqnht")]
+layout_mode = 1
+anchors_preset = 15

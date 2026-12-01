@@ -11,9 +11,14 @@ config_version=5
 [application]
 
 config/name="Eco Mission - Save the Earth"
-run/main_scene="uid://bsxsikw52i3y5"
+run/main_scene="res://scenes/main_menu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+AudioManager="*res://scripts/audio_manager.gd"
+GameState="*res://scripts/game_state.gd"
 
 [display]
 
