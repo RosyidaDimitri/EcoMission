@@ -22,9 +22,16 @@ const SAMPAH := {
 
 var skor: int = 0
 var sedang_diseret: TextureRect
+var _game_selesai: bool = false
 
 
 func _ready() -> void:
+	randomize()
+	$Score.position.x = 760.0
+	$Score.size.x = 400.0
+	GameManager.active_gameplay_scene = GameManager.SCENE_GAMEPLAY
+	GameManager.has_result = false
+
 	# Hiasan tidak boleh menghalangi input mouse.
 	for child in get_children():
 		if child is Control:
@@ -49,12 +56,15 @@ func _ready() -> void:
 		var item := get_node_or_null(NodePath(nama)) as TextureRect
 		if item:
 			item.hide()
-	$Score.text = "SCORE: %d" % skor
+	$Score.text = "SCORE: %d   |   NYAWA: %d" % [skor, GameState.nyawa]
+	_acak_posisi_sampah()
 	_tombol_menu()
 	_samakan_font_label_tong()
 
 
 func _mulai_drag(_pos: Vector2, item: TextureRect, kategori: String) -> Variant:
+	if _game_selesai:
+		return null
 	var preview := Control.new()
 	var gambar := TextureRect.new()
 	gambar.texture = item.texture
@@ -73,22 +83,97 @@ func _mulai_drag(_pos: Vector2, item: TextureRect, kategori: String) -> Variant:
 
 
 func _boleh_drop(_pos: Vector2, data: Variant) -> bool:
-	if not data is Dictionary:
+	if _game_selesai or not data is Dictionary:
 		return false
 	return data.get("item") == sedang_diseret and is_instance_valid(sedang_diseret)
 
 
 func _masuk_tong(_pos: Vector2, data: Variant, bin: TextureRect, kategori: String) -> void:
+	if _game_selesai:
+		return
 	var item: TextureRect = data["item"]
 	var posisi_efek := bin.global_position + Vector2(bin.size.x / 2.0, 0)
 	if data["kategori"] == kategori:
 		item.hide()
 		GameState.catat_sampah(String(item.name), SAMPAH.size())
 		skor = GameState.skor
-		$Score.text = "SCORE: %d" % skor
+		$Score.text = "SCORE: %d   |   NYAWA: %d" % [skor, GameState.nyawa]
 		$FeedbackVisual.show_correct(posisi_efek, 10, bin)
+		AudioManager.play_trash_success()
+
+		# Menang jika seluruh sampah berhasil dipilah sebelum nyawa habis.
+		if GameState.terpilah.size() >= SAMPAH.size():
+			_akhiri_game(true)
 	else:
-		$FeedbackVisual.show_wrong(posisi_efek, bin)
+		GameState.catat_salah()
+		skor = GameState.skor
+		$Score.text = "SCORE: %d   |   NYAWA: %d" % [skor, GameState.nyawa]
+		$FeedbackVisual.show_wrong(posisi_efek, bin, "-5  |  NYAWA -1")
+
+		if GameState.nyawa <= 0:
+			_akhiri_game(false)
+
+
+func _acak_posisi_sampah() -> void:
+	var anim := get_node_or_null("AnimasiSampahBuah") as AnimationPlayer
+	if anim:
+		anim.stop()
+
+	var slots: Array[Vector2] = [
+		Vector2(170, 134),
+		Vector2(330, 134),
+		Vector2(490, 134),
+		Vector2(650, 134),
+		Vector2(805, 134),
+		Vector2(65, 230),
+		Vector2(249, 230),
+		Vector2(433, 230),
+		Vector2(617, 230),
+		Vector2(801, 230),
+		Vector2(980, 230),
+	]
+	slots.shuffle()
+
+	var items: Array[TextureRect] = []
+	for nama in SAMPAH:
+		var item := get_node_or_null(NodePath(nama)) as TextureRect
+		if item:
+			items.append(item)
+	items.shuffle()
+
+	for i in mini(items.size(), slots.size()):
+		var item := items[i]
+		var pos := slots[i] + Vector2(randf_range(-18.0, 18.0), randf_range(-12.0, 12.0))
+		item.position = pos
+		item.pivot_offset = item.size * 0.5
+		item.rotation_degrees = randf_range(-10.0, 10.0)
+
+		if item.has_method("mulai"):
+			item.set("_y_awal", pos.y)
+			item.call("mulai")
+		else:
+			_mulai_melayang(item, pos.y)
+
+
+func _mulai_melayang(item: TextureRect, y_awal: float) -> void:
+	var tinggi := randf_range(8.0, 13.0)
+	var durasi := randf_range(0.95, 1.35)
+	var rot_awal := item.rotation_degrees
+	var rot_target := rot_awal + randf_range(-7.0, 7.0)
+	var tw := item.create_tween().set_loops().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.set_parallel(true)
+	tw.tween_property(item, "position:y", y_awal - tinggi, durasi)
+	tw.tween_property(item, "rotation_degrees", rot_target, durasi)
+	tw.chain().tween_property(item, "position:y", y_awal, durasi)
+	tw.parallel().tween_property(item, "rotation_degrees", rot_awal, durasi)
+
+
+func _akhiri_game(menang: bool) -> void:
+	_game_selesai = true
+	await get_tree().create_timer(0.75).timeout
+	if not is_inside_tree():
+		return
+	GameManager.finish_game_with_result(skor, menang, GameState.terpilah.size(), GameState.salah)
 
 
 func _notification(what: int) -> void:

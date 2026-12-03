@@ -150,8 +150,8 @@ func _tampilkan_cara_main() -> void:
 	var langkah: Array[String] = [
 		"Tarik objek sampah menggunakan mouse.",
 		"Lepaskan sampah ke tempat sampah yang sesuai.",
-		"Jika benar, skor akan bertambah.",
-		"Jika salah, skor akan berkurang.",
+		"Jika benar, skor bertambah 10 poin.",
+		"Jika salah, skor berkurang 5 poin dan nyawa berkurang 1.",
 	]
 	for i in langkah.size():
 		_baris_langkah(isi, i + 1, langkah[i])
